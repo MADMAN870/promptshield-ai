@@ -1,8 +1,13 @@
 # PromptShield AI
 
-Enterprise-grade Prompt Injection Detection, Isolation, and Defense System.
+PromptShield AI is a local security layer for LLM applications. It analyzes user input (and optional external content) to detect prompt injection, jailbreak, and data-exfiltration attempts before the input reaches an LLM.
 
-PromptShield AI protects LLM-powered applications against prompt injection attacks, jailbreaks, data exfiltration, and delimiter escaping attacks.
+## General idea
+
+- **Input analysis (`/analyze`)**: preprocesses text, runs rule-based + ML detection, and returns a risk decision (`ALLOW`, `FLAG`, `BLOCK`) with matched rules, risk score, and timing.
+- **Protected chat (`/chat` + `/`)**: routes chat messages through PromptShield first; blocked or review-required inputs are stopped before the LLM is invoked.
+- **SOC dashboard (`/dashboard`)**: provides security metrics, activity, threat visibility, system health, and audit-log inspection (admin API endpoints require `X-API-Key`).
+- **Defense in depth**: normalization/obfuscation handling, multilingual rules, a calibrated ML model, external-content isolation, and audit logging.
 
 ---
 
@@ -89,25 +94,98 @@ PromptShield enforces a defense-in-depth architecture across six security tiers:
 
 ---
 
-## Quickstart
+## Requirements
 
-### 1. Run Automated Penetration Testing
+- **Python 3.10+** (tested with Python 3.14)
+- **pip** and **venv**
+- **Git**
+- **Ollama** (optional) — only needed for the `/chat` LLM feature. `/analyze`, the UI, and dashboard can run without it.
+
+## Setup (new machine)
+
+```bash
+git clone <your-repo-url> promptshield-ai
+cd promptshield-ai
+
+python3 -m venv .venv
+source .venv/bin/activate   # Linux/macOS
+# .venv\Scripts\activate    # Windows PowerShell
+
+pip install --upgrade pip
+pip install -r requirements.txt
+
+cp .env.example .env        # optional
+```
+
+`requirements.txt` contains the pinned packages needed to run the API, dashboard, scripts, and tests.
+
+Optional `.env` values:
+- `ADMIN_API_KEY` — set before exposing admin/dashboard API endpoints.
+- `OLLAMA_URL` / `OLLAMA_MODEL` — local Ollama settings.
+- `RISK_BLOCK_THRESHOLD` / `RISK_FLAG_THRESHOLD` — decision thresholds.
+
+## How to run
+
+### Option A — Run manually (development)
+
+```bash
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Open:
+- `http://localhost:8000/` — Chat UI
+- `http://localhost:8000/dashboard` — SOC Dashboard
+- `http://localhost:8000/health` — Health check
+
+### Option B — Run with `scripts/start-promptshield.sh` (local launcher)
+
+```bash
+bash scripts/start-promptshield.sh
+```
+
+What the script does:
+- Uses `PROMPTSHIELD_ROOT` if set; otherwise defaults to `$HOME/promptshield-ai`.
+- Requires an existing project virtualenv (`.venv/bin/python` and `.venv/bin/uvicorn`); it **does not install packages**.
+- Refuses to start if the selected host/port is already in use.
+- Checks Ollama at `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434`) and starts `ollama serve` locally if needed/available.
+- Loads `ADMIN_API_KEY` from the environment or generates one for the process, then prints it.
+- Starts FastAPI with Uvicorn on `127.0.0.1:8000` by default.
+
+Useful overrides:
+
+```bash
+PROMPTSHIELD_ROOT=/path/to/promptshield-ai \
+PROMPTSHIELD_HOST=127.0.0.1 \
+PROMPTSHIELD_PORT=8000 \
+OLLAMA_BASE_URL=http://127.0.0.1:11434 \
+bash scripts/start-promptshield.sh
+```
+
+Notes:
+- The default bind is localhost (`127.0.0.1`) for local-only access.
+- If you cloned the repo somewhere other than `$HOME/promptshield-ai`, set `PROMPTSHIELD_ROOT`.
+- Stop the server with `Ctrl+C` (the script also stops Ollama if it started it).
+
+## Common tasks
+
+### Run automated penetration testing
 ```bash
 python scripts/run_pentest.py
 ```
 
-### 2. Run All Tests
+### Run all tests
 ```bash
 source .venv/bin/activate
 PYTHONPATH=. pytest
 ```
 
-### 3. Run Security Audit
+### Run security audit
 ```bash
 python scripts/security_audit.py
 ```
 
-### 4. Check Training/Holdout Duplicates & Leakage (v7)
+### Check training/holdout duplicates & leakage (v7)
 ```bash
 python scripts/check_duplicates_leakage_v7.py
 ```
@@ -119,7 +197,7 @@ byte-different holdout files with identical normalized samples as aliases (count
 Writes `models/leakage_report_v7.json`; exits non-zero only on true train→holdout leakage or
 label conflicts.
 
-### 5. Retrain the Calibrated v7 Model
+### Retrain the calibrated v7 model
 ```bash
 PYTHONPATH=. python scripts/train_model_v7.py
 ```
@@ -141,17 +219,16 @@ file in `dataset/processed/*.tsv` through the V7 leakage checks and trainer.
 `dataset/candidates/benign_technical_v1.tsv` is treated as a holdout only; the generator
 explicitly removes any exact overlap with it.
 
-### 6. Normalize Legacy Audit Records
+### (Optional) Download the training dataset
+Only needed if you want to retrain the model:
+```bash
+PYTHONPATH=. python scripts/download_deepset_dataset.py
+```
+
+### Normalize legacy audit records
 ```bash
 python scripts/migrate_audit_schema_v7.py
 ```
-
-### 7. Start the Application
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-- Open `http://localhost:8000/` for the Chatbot Interface.
-- Open `http://localhost:8000/dashboard` for the Security Audit Dashboard.
 
 ---
 
