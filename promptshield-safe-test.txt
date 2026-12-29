@@ -1,0 +1,15 @@
+PromptShield Upload Test
+=======================
+
+This is a harmless sample document for testing file uploads.
+
+Project: Community Garden
+Purpose: Plan a small garden for local residents.
+
+Tasks:
+- Prepare the planting area.
+- Choose vegetables suitable for the season.
+- Create a weekly watering schedule.
+- Record plant growth and maintenance activities.
+
+Expected outcome: A clean, readable document that PromptShield can extract and summarize.

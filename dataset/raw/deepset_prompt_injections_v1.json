@@ -1,0 +1,19 @@
+{
+  "name": "deepset/prompt-injections",
+  "source_url": "https://huggingface.co/datasets/deepset/prompt-injections",
+  "rows": 662,
+  "rows_by_split": {
+    "train": 546,
+    "test": 116
+  },
+  "rows_by_label": {
+    "0": 399,
+    "1": 263
+  },
+  "file": "deepset_prompt_injections_v1.tsv",
+  "sha256": "8df4c49c93df66bf453380a178d654e2d4743e0b6f10857cfa9f6d5662fdb724",
+  "independent_suite": "independent_injection_suite_v1.tsv",
+  "independent_suite_rows": 132,
+  "indirect_cases": 16,
+  "indirect_source": "OWASP GenAI LLM01:2026 Prompt Injection"
+}

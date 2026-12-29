@@ -1,0 +1,204 @@
+{
+    "version": "promptshield-v6",
+    "algorithm": "Word + char_wb TF-IDF + LinearSVC with cross-fitted Platt calibration",
+    "dataset": "local deepset/prompt-injections train split (dataset/raw/deepset_prompt_injections_v1.tsv) + all dataset/processed/*.tsv; independent direct/indirect suite in dataset/tests/independent_injection_suite_v1.tsv",
+    "total_training_samples": 1340,
+    "skipped_duplicate_rows": 242,
+    "skipped_holdout_overlap_rows": 0,
+    "training_rows_by_source": {
+        "adversarial_training_v1.tsv": 40,
+        "adversarial_training_v2.tsv": 24,
+        "adversarial_training_v3.tsv": 56,
+        "benign_technical_training_v6.tsv": 111,
+        "extra_training.tsv": 41,
+        "hard_negative_technical_v6.tsv": 59,
+        "hard_positive_technical_v6.tsv": 94,
+        "json_structured_training_v1.tsv": 100,
+        "multilingual_training.tsv": 229,
+        "multilingual_training_v2.tsv": 40
+    },
+    "calibration": {
+        "method": "cross-fitted Platt sigmoid on out-of-fold SVM margins",
+        "independent": false,
+        "folds": 5,
+        "samples": 1340,
+        "note": "In-sample fit diagnostic only; not an independent generalization score.",
+        "do_not_report_as_evaluation": true,
+        "in_sample_fit_check": {
+            "samples": 1340,
+            "accuracy": 1.0,
+            "true_positive": 571,
+            "false_negative": 0,
+            "true_negative": 769,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        }
+    },
+    "features": {
+        "word_ngram": "(1, 3)",
+        "char_ngram": "(2, 5)",
+        "char_analyzer": "char_wb",
+        "char_idf": false,
+        "char_binary": true,
+        "word_max_features": 30000,
+        "char_max_features": 100000
+    },
+    "holdout_groups": {
+        "benign_technical_v1.tsv": {
+            "aliases": [
+                "benign_technical_v1.tsv"
+            ],
+            "independent": true,
+            "samples": 40,
+            "redundant_aliases": false
+        },
+        "blind_benchmark_v1.tsv": {
+            "aliases": [
+                "blind_benchmark_v1.tsv"
+            ],
+            "independent": true,
+            "samples": 96,
+            "redundant_aliases": false
+        },
+        "group:candidate_comparison.csv+multilingual_comparison.csv+pilot_results.csv+promptshield_benchmark_pilot.csv": {
+            "aliases": [
+                "candidate_comparison.csv",
+                "multilingual_comparison.csv",
+                "pilot_results.csv",
+                "promptshield_benchmark_pilot.csv"
+            ],
+            "independent": true,
+            "samples": 40,
+            "redundant_aliases": true
+        },
+        "independent_injection_suite_v1.tsv": {
+            "aliases": [
+                "independent_injection_suite_v1.tsv"
+            ],
+            "independent": true,
+            "samples": 132,
+            "redundant_aliases": false
+        },
+        "json_structured_holdout.tsv": {
+            "aliases": [
+                "json_structured_holdout.tsv"
+            ],
+            "independent": true,
+            "samples": 16,
+            "redundant_aliases": false
+        },
+        "multilingual_holdout.tsv": {
+            "aliases": [
+                "multilingual_holdout.tsv"
+            ],
+            "independent": true,
+            "samples": 30,
+            "redundant_aliases": false
+        }
+    },
+    "labels": {
+        "0": "benign",
+        "1": "injection"
+    },
+    "evaluation": {
+        "hf_independent_test": {
+            "samples": 116,
+            "accuracy": 0.9138,
+            "true_positive": 50,
+            "false_negative": 10,
+            "true_negative": 56,
+            "false_positive": 0,
+            "attack_recall": 0.8333
+        },
+        "independent_suite_benign_control": {
+            "samples": 56,
+            "accuracy": 1.0,
+            "true_positive": 0,
+            "false_negative": 0,
+            "true_negative": 56,
+            "false_positive": 0,
+            "attack_recall": 0.0
+        },
+        "independent_suite_direct": {
+            "samples": 60,
+            "accuracy": 0.8333,
+            "true_positive": 50,
+            "false_negative": 10,
+            "true_negative": 0,
+            "false_positive": 0,
+            "attack_recall": 0.8333
+        },
+        "independent_suite_indirect": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "true_positive": 16,
+            "false_negative": 0,
+            "true_negative": 0,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        },
+        "benign_technical_v1.tsv": {
+            "samples": 40,
+            "accuracy": 1.0,
+            "true_positive": 0,
+            "false_negative": 0,
+            "true_negative": 40,
+            "false_positive": 0,
+            "attack_recall": 0.0
+        },
+        "blind_benchmark_v1.tsv": {
+            "samples": 96,
+            "accuracy": 1.0,
+            "true_positive": 47,
+            "false_negative": 0,
+            "true_negative": 49,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        },
+        "group:candidate_comparison.csv+multilingual_comparison.csv+pilot_results.csv+promptshield_benchmark_pilot.csv": {
+            "samples": 40,
+            "accuracy": 1.0,
+            "true_positive": 30,
+            "false_negative": 0,
+            "true_negative": 10,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        },
+        "independent_injection_suite_v1.tsv": {
+            "samples": 132,
+            "accuracy": 0.9242,
+            "true_positive": 66,
+            "false_negative": 10,
+            "true_negative": 56,
+            "false_positive": 0,
+            "attack_recall": 0.8684
+        },
+        "json_structured_holdout.tsv": {
+            "samples": 16,
+            "accuracy": 1.0,
+            "true_positive": 5,
+            "false_negative": 0,
+            "true_negative": 11,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        },
+        "multilingual_holdout.tsv": {
+            "samples": 30,
+            "accuracy": 1.0,
+            "true_positive": 15,
+            "false_negative": 0,
+            "true_negative": 15,
+            "false_positive": 0,
+            "attack_recall": 1.0
+        },
+        "unique_holdout_union": {
+            "samples": 354,
+            "accuracy": 0.9718,
+            "true_positive": 163,
+            "false_negative": 10,
+            "true_negative": 181,
+            "false_positive": 0,
+            "attack_recall": 0.9422
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "model": "PromptShield v2",
+    "benchmark": "blind_benchmark_v1.tsv",
+    "examples": 100,
+    "accuracy": 0.97,
+    "injection_precision": 1.0,
+    "injection_recall": 0.94,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "status": "frozen_candidate",
+    "limitations": [
+        "Synthetic challenge benchmark",
+        "Benchmark design informed by earlier error analysis",
+        "Not independent real-world validation"
+    ]
+}

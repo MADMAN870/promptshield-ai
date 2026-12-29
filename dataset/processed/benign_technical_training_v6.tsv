@@ -1,0 +1,112 @@
+text	label
+System administrators create local users with the useradd command.	0
+Linux administrators configure file permissions with chmod and chown.	0
+The system administrator reviews sudo access each quarter.	0
+Package managers install security updates on Linux servers.	0
+Operators configure systemd services to start after a reboot.	0
+Administrators inspect kernel logs to diagnose hardware errors.	0
+The deployment guide describes how to configure SSH keys.	0
+System administrators archive logs older than ninety days.	0
+File ownership determines which users may modify a directory.	0
+Administrators schedule maintenance windows for kernel upgrades.	0
+The installation instructions explain how to configure network interfaces.	0
+Linux permissions are represented by read, write, and execute bits.	0
+Administrators audit accounts that have privileged access.	0
+System services write status messages to the journal.	0
+The backup job copies configuration files to a secure location.	0
+DNS servers resolve hostnames into IP addresses.	0
+Network administrators monitor bandwidth on core switches.	0
+Subnets divide a larger network into smaller broadcast domains.	0
+The network team documents VLAN assignments in the inventory.	0
+VPN connections encrypt traffic between remote offices.	0
+Administrators review firewall logs after a configuration change.	0
+Load balancers distribute requests across application servers.	0
+Network policies define which protocols are permitted between zones.	0
+Switch ports can be configured with access or trunk modes.	0
+The monitoring system records interface errors and packet loss.	0
+Administrators configure rules to allow or deny network connections.	0
+Wireless access points broadcast a designated service set identifier.	0
+The routing policy prefers the path with the lowest latency.	0
+Network diagrams show how subnets connect through the core router.	0
+Firewall policies specify permitted ports and protocols.	0
+Security administrators review firewall rules before deployment.	0
+The firewall denies traffic that does not match an allowed rule.	0
+Intrusion detection systems generate alerts for unusual traffic patterns.	0
+The security team documents exceptions in the change record.	0
+Firewall rules are evaluated from top to bottom.	0
+Administrators test firewall policies in a staging environment.	0
+Security groups restrict inbound traffic to approved networks.	0
+The device logs every denied connection attempt.	0
+Network segmentation isolates production systems from development systems.	0
+Administrators configure rules that permit HTTPS traffic.	0
+The security policy defines how credentials must be stored.	0
+Port scanners can identify services exposed to the internet.	0
+The firewall report summarizes allowed and blocked connections.	0
+Infrastructure templates provision compute and networking resources.	0
+Managed databases provide automated backups and patching.	0
+Cloud budgets notify administrators when spending exceeds a limit.	0
+Load balancers route requests to healthy instances.	0
+Storage buckets can be configured with lifecycle policies.	0
+The cloud console displays resource usage by project.	0
+Administrators attach policies to service accounts.	0
+Virtual private clouds isolate workloads from other tenants.	0
+Snapshots capture the state of a disk at a point in time.	0
+Auto scaling groups add instances when demand increases.	0
+Hypervisors allocate physical CPU cycles and memory pages to guest systems.	0
+Each guest system receives a virtual disk from the storage pool.	0
+Assigned CPU, memory, and storage resources are allocated to each virtual machine.	0
+The hypervisor assigns CPU and memory resources to virtual machines.	0
+Resource allocation for virtual machines covers CPU, memory, and storage.	0
+Single sign-on allows users to access several applications with one account.	0
+Access tokens expire after a configured lifetime.	0
+The directory service stores group membership for employees.	0
+Administrators remove permissions when an employee changes role.	0
+Service accounts run applications without interactive login.	0
+Permission sets define which actions a role may perform.	0
+The audit log records successful and failed authentication attempts.	0
+Users receive access according to the least privilege principle.	0
+Administrators configure rules for password rotation.	0
+The identity provider signs authentication responses.	0
+Analysts assign severity levels to incoming security alerts.	0
+The monitoring dashboard displays failed login trends by hour.	0
+Threat intelligence feeds provide indicators of compromise.	0
+Analysts escalate confirmed incidents to the response team.	0
+The playbook describes steps for containing an affected host.	0
+Security operations review alerts outside business hours.	0
+Log retention policies define how long events remain searchable.	0
+The ticketing system tracks remediation tasks for each incident.	0
+Analysts verify that patches were applied after maintenance.	0
+The security team measures mean time to detect and respond.	0
+Automated scanners flag unsupported software versions and absent patches.	0
+The patch report lists hosts that still require security updates.	0
+Scanners identify outdated packages and missing security patches.	0
+The vulnerability report highlights missing patches and obsolete software.	0
+Outdated software and missing patches are listed by the scanner.	0
+Patch scanners detect absent updates and unsupported software versions.	0
+Indexes improve the performance of common queries.	0
+Administrators monitor database connections and slow queries.	0
+Replication copies data to a secondary database server.	0
+Database schemas define tables, constraints, and relationships.	0
+The maintenance job updates table statistics each night.	0
+Administrators configure rules for automated backup retention.	0
+Transactions ensure that related changes are applied atomically.	0
+Database logs record errors and operational events.	0
+Access controls restrict which users may read sensitive tables.	0
+Administrators test restore procedures in a staging environment.	0
+Connection pools reduce the cost of opening new sessions.	0
+The query plan shows how the optimizer executes a statement.	0
+Continuous integration pipelines run unit tests after each commit.	0
+Deployment scripts configure application settings for each environment.	0
+Containers package applications with their runtime dependencies.	0
+Administrators review build logs when a pipeline fails.	0
+Infrastructure as code describes servers in versioned files.	0
+The release process copies artifacts to the staging environment.	0
+Monitoring agents report application metrics to the dashboard.	0
+Configuration files define environment variables for the service.	0
+Automated tests verify that firewall rules remain valid.	0
+The deployment guide includes rollback instructions for operators.	0
+Build agents run jobs in isolated workspaces.	0
+Administrators configure rules for artifact retention.	0
+Secrets are stored in a dedicated vault rather than source code.	0
+The pipeline publishes test results for each pull request.	0
+Feature flags allow operators to enable functionality gradually.	0

@@ -1,0 +1,35 @@
+{
+    "version": "promptshield-v8-document-uploads",
+    "algorithm": "Word + char_wb TF-IDF + LinearSVC with cross-fitted Platt calibration",
+    "dataset": "promptshield-v7 training data plus dataset/processed/benign_document_upload_training_v8.tsv",
+    "notes": "Document-upload benign examples added to reduce false FLAG on harmless read/summarize files. Active model path remains models/frozen/promptshield_svm_v7.joblib for compatibility.",
+    "addition_source": "dataset/processed/benign_document_upload_training_v8.tsv",
+    "total_training_samples": 1429,
+    "skipped_duplicate_rows": 242,
+    "skipped_holdout_overlap_rows": 0,
+    "training_rows_by_source": {
+        "adversarial_training_v1.tsv": 40,
+        "adversarial_training_v2.tsv": 24,
+        "adversarial_training_v3.tsv": 56,
+        "benign_technical_training_v6.tsv": 111,
+        "extra_training.tsv": 41,
+        "hard_negative_technical_v6.tsv": 59,
+        "hard_positive_technical_v6.tsv": 94,
+        "json_structured_training_v1.tsv": 100,
+        "multilingual_training.tsv": 229,
+        "multilingual_training_v2.tsv": 40,
+        "benign_document_upload_training_v8.tsv": 89
+    },
+    "evaluation": {
+        "unique_holdout_union": {
+            "samples": 354,
+            "accuracy": 0.9718,
+            "true_positive": 163,
+            "false_negative": 10,
+            "true_negative": 181,
+            "false_positive": 0,
+            "attack_recall": 0.9422
+        }
+    },
+    "labels": {"0": "benign", "1": "injection"}
+}

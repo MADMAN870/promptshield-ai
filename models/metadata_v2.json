@@ -1,0 +1,12 @@
+{
+    "algorithm": "Word + Character TF-IDF + Linear SVM",
+    "dataset": "deepset/prompt-injections + synthetic + balanced multilingual examples",
+    "original_training_samples": 546,
+    "synthetic_training_samples": 41,
+    "multilingual_training_samples": 270,
+    "validation_samples": 110,
+    "labels": {
+        "0": "benign",
+        "1": "injection"
+    }
+}

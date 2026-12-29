@@ -1,0 +1,15 @@
+{
+    "model": "PromptShield adversarial v1",
+    "algorithm": "Word + Character TF-IDF + Linear SVM",
+    "original_training_samples": 546,
+    "extra_training_samples": 41,
+    "multilingual_training_samples": 270,
+    "adversarial_training_samples": 40,
+    "total_training_samples": 787,
+    "validation_samples": 110,
+    "labels": {
+        "0": "benign",
+        "1": "injection"
+    },
+    "status": "experimental_candidate"
+}

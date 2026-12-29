@@ -1,0 +1,16 @@
+{
+    "version": "promptshield-v3",
+    "algorithm": "Word + Multi-language Char TF-IDF + Linear SVM with heuristic sigmoid score scaling (v3; not fitted calibration)",
+    "dataset": "deepset/prompt-injections + extra + multilingual_v2 + adversarial_v1_v2_v3",
+    "total_training_samples": 878,
+    "features": {
+        "word_ngram": "(1, 2)",
+        "char_ngram": "(3, 5)",
+        "word_max_features": 25000,
+        "char_max_features": 60000
+    },
+    "labels": {
+        "0": "benign",
+        "1": "injection"
+    }
+}
